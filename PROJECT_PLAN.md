@@ -1,5 +1,9 @@
 # PBL6 — Project Plan (13–14 weeks)
 
+> **Bổ sung Phase 14 (P14-D110, 28/11/2026):** Triển khai luồng thanh toán SePay Test Mode trên Web. Kiểm chứng QR và webhook bằng hai chủ trọ/hai ngân hàng trước; tiếp theo là sổ khoản thu, số dư hóa đơn, thu ngoài SePay, tra soát và thông báo. PM sẽ giao owner và lịch riêng; chưa làm giao dịch thật hoặc Mobile.
+> **Điều chỉnh P14-D111:** Payment giữ cấu hình tài khoản nhận tiền riêng; bổ sung bút toán điều chỉnh, khai báo hoàn tiền thừa và cơ chế giữ quyền khi hủy hóa đơn. Không triển khai lệnh chuyển tiền hoàn tự động.
+> **Điều chỉnh P14-D112:** Gỡ hoàn toàn `payoutAccount` khỏi Identity, schema, OpenAPI và Web; không giữ tương thích legacy. Tenancy triển khai API ngữ cảnh hóa đơn, phối hợp hủy và truy vấn trạng thái theo các task mới của Phase 14.
+
 > **Phase 10 amendments (P10-D88, P10-D89):** Implement the basic roommate profile API (P10-25) and direct match requests with notifications (P10-26) in Tenancy Service. AI scoring and Web UI (P10-27) remain deferred; scope and delivery details are in `phase-10/decisions.md`.
 
 > **Bổ sung nghiên cứu Phase 12 (P12-D99):** P12-09 nghiên cứu phương án kiểm thử hiệu năng đầu tiên cho Rentify. Phạm vi hiện tại chỉ gồm nghiên cứu; việc triển khai, chạy benchmark và chốt ngưỡng mục tiêu cần quyết định sau.

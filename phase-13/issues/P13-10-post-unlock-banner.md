@@ -18,7 +18,7 @@ Trong lúc bị khóa, đời thật vẫn chạy (tenant trả tiền mặt, h�
 - Điều kiện hiển thị: landlord có thông báo **mở khóa tài khoản** (P12-02) **chưa đọc**. Không cần API mới.
 - Banner trên dashboard landlord, nội dung gợi ý: "Tài khoản của bạn vừa được mở khóa. Hãy kiểm tra lại hóa đơn, hợp đồng và tình trạng phòng."
 - Hai lối tắt:
-  - **Hóa đơn chưa thu** → danh sách hóa đơn lọc `status=issued` (sau P13-07, hóa đơn đã thu là `paid`).
+  - **Hóa đơn chưa thu** → danh sách hóa đơn `issued` kết hợp summary từ Payment; chọn `collectionStatus=unpaid|partial` theo P14-D110. Không lọc `InvoiceStatus.paid` trong Tenancy.
   - **Hợp đồng đang hiệu lực** → danh sách hợp đồng lọc `status=active`.
 - Nút "Đã xem": đánh dấu thông báo mở khóa là đã đọc → banner biến mất.
 

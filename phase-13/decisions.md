@@ -30,6 +30,8 @@ Nguồn: tài liệu "Nghiệp vụ khóa tài khoản" (Thu Phương, 25/11/202
 
 ## D104 — Hóa đơn có trạng thái "Đã thu"
 
+> **Đã bị P14-D110 thay thế:** không thêm `InvoiceStatus.paid` hay thao tác `mark-paid` ở Tenancy. Payment giữ sổ thu và trả trạng thái `unpaid|partial|paid` dạng projection. P13-07 đã được viết lại thành khoản thu ngoài SePay.
+
 - **Bối cảnh:** `InvoiceStatus` hiện chỉ có `pending`, `issued`, `void`; landlord không ghi nhận được tiền đã thu. Kênh `cash`/thu ngoài app là kênh chính theo D39.
 - **Quyết định:** thêm trạng thái `paid`. Landlord **đánh dấu tay** hóa đơn `issued` là đã thu. Không có thanh toán online, không có `due_date`/quá hạn, không chia tiền theo từng người (D4/D22, D39 giữ nguyên).
 - **Thay đổi phạm vi** so với P6-D64/MVP hóa đơn: PM đã duyệt ngày 26/11/2026.
