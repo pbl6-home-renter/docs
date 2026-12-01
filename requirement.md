@@ -1,5 +1,9 @@
 # PBL6
 
+> **Bổ sung Phase 14 (P14-D110, 28/11/2026):** Duyệt luồng thu tiền hóa đơn trên Web bằng SePay Test Mode và VietQR. Payment ghi từng khoản thực nhận, tự phân bổ chuyển khoản đã xác thực qua webhook và suy ra trạng thái thu thiếu/đủ/dư. Chủ trọ được ghi tiền mặt hoặc chuyển khoản ngoài SePay. Quyết định này mở lại phạm vi thanh toán cho sandbox; chưa làm tiền thật và tài khoản ảo VA.
+> **Điều chỉnh P14-D111 (28/11/2026):** Payment sở hữu tài khoản nhận tiền, mã chuyển khoản và sổ phân bổ; Web không cấu hình ngân hàng qua Identity. Cho phép ghi điều chỉnh khoản thu tay và khai báo đã hoàn tiền thừa ngoài Rentify; hủy hóa đơn đã phát hành phải kiểm tra và giữ quyền bên Payment.
+> **Điều chỉnh P14-D112 (29/11/2026):** Xóa hoàn toàn `payoutAccount` và phần lưu trữ/sự kiện liên quan khỏi Identity; không giữ API hay dữ liệu legacy. Payment là nguồn duy nhất của tài khoản nhận tiền. Tenancy triển khai mới API ngữ cảnh hóa đơn và luồng phối hợp hủy theo contract P14-02.
+
 > **Phase 10 amendment (P10-D90, 2026-11-18):** The user approved mobile backend fixes and the tenant favorite-room backend/API slice. Tenancy owns each authenticated tenant's saved rooms; no extra tenant profile is required. See Phase 10 decisions for availability, uniqueness and removal rules. This does not include a tenant account picker, payment features, or acceptance of a mobile build that is not present in the workspace.
 
 > **Phase 10 amendments (P10-D88, P10-D89):** Basic roommate profile save/search (P10-25) and direct tenant-to-tenant match requests with notifications (P10-26) are in scope for account-holding tenants. An active contract alone does not hide a profile; a full room temporarily excludes it from search without changing the tenant's `isVisible` choice. AI scoring and Web UI remain deferred. These decisions supersede the older automatic hide-on-active-contract rule for this slice.

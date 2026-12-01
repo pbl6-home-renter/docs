@@ -1,61 +1,43 @@
-# P13-07 — Hóa đơn: landlord đánh dấu "Đã thu"
+# P13-07 — Ghi nhận khoản thu ngoài SePay cho hóa đơn
 
-**Trạng thái:** 🟡 Open
-**Người phụ trách (đề xuất):** `leminhkhai345` (BE) + `ThaiBao11125` (Web) + Mobile (PM giao, chỉ hiển thị)
-**Người review:** `baoduong17` (BE, API owner), PM/leader (Web)
-**Ước lượng:** 3 points
-**Phụ thuộc:** —
-**Repo / branch:** `Tenancy-Service`, `api-docs`, `fe`, `mobile` · `feature/p13-07-invoice-mark-paid`
+**Trạng thái:** 🟡 Open — chuyển phạm vi theo P14-D110; triển khai trong P14-07
 
-> **Đọc trước khi code:** [`decisions.md`](../decisions.md) (P13-D104; D39 vẫn áp dụng: không quá hạn, không phạt, không thanh toán online).
+**Người phụ trách:** PM giao theo P14-07
+
+**Người review:** API owner, BE Lead, FE Lead
+
+**Phụ thuộc:** P14-02, P14-03, P14-05, P14-07
+
+**Repo:** `Payment-Service`, `api-docs`, `fe`, `mobile` nếu có màn hóa đơn
+
+> Quyết định P13-D104 về `InvoiceStatus.paid` đã được P14-D110 thay thế. Không triển khai endpoint `mark-paid`, cột `paidAt`/`paidBy` hoặc migration cho trạng thái `paid` trong Tenancy. Tên file được giữ để không làm gãy liên kết lịch sử.
+
+## Bối cảnh
+
+Landlord vẫn cần ghi nhận tiền mặt hoặc chuyển khoản ngoài tài khoản SePay đã kết nối. Phase 14 chuyển quyền sở hữu chứng từ và số dư hóa đơn sang Payment Service; Tenancy chỉ giữ hóa đơn `pending|issued|void` và tổng tiền.
 
 ## Mục tiêu
 
-Landlord bấm **"Đã thu"** trên hóa đơn đã phát hành để ghi nhận tiền đã nhận ngoài app (tiền mặt, chuyển khoản). Tenant thấy hóa đơn ở trạng thái "Đã thu".
+Landlord tạo một khoản thu thực nhận trên hóa đơn đã phát hành. Tenant xem trạng thái `unpaid|partial|paid` được Payment suy ra từ sổ thu, kể cả khi trả từng phần.
 
-## Quy tắc nghiệp vụ
+## Cách triển khai
 
-| Trạng thái hiện tại | Đánh dấu "Đã thu" | Hủy hóa đơn |
-|---|---|---|
-| `pending` (nháp) | ❌ `409` | Như hiện tại |
-| `issued` | ✅ → `paid` | Như hiện tại |
-| `paid` | Gọi lại → trả kết quả cũ (idempotent) | ❌ `409` |
-| `void` | ❌ `409` | — |
+1. Dùng `POST /payments/invoices/{invoiceId}/manual-receipts` với UUID `Idempotency-Key`, số tiền nguyên VND dương, `method=cash|external_transfer`, thời điểm nhận và ghi chú.
+2. Với `external_transfer`, Web yêu cầu landlord xác nhận khoản này nằm ngoài tài khoản SePay đang kết nối. Không thu số ngân hàng hoặc số tài khoản để tự đối chiếu.
+3. Payment lưu receipt và allocation bất biến; sửa sai bằng `POST /payments/manual-receipts/{receiptId}/adjustments` có `delta` và `reason`, lưu audit. Không tự ghép giao dịch theo số tiền/thời gian.
+4. Web/mobile hiển thị tổng đã thu, còn thiếu, dư và trạng thái do `GET /payments/invoices/{invoiceId}/summary` trả về; không đọc `InvoiceStatus.paid`.
 
-- Chỉ landlord sở hữu hóa đơn được đánh dấu; tài khoản bị khóa → `403 ACCOUNT_LOCKED`.
-- Lưu `paidAt` (thời điểm đánh dấu) và `paidBy`. Đánh dấu cả hóa đơn, không theo từng người (D4/D22).
-- Không có thao tác "bỏ đánh dấu" trong task này.
+Contract chi tiết: [P14-02](../../phase-14/issues/P14-02-payment-contracts.md) và [Payment v1](../../phase-14/discovery/payment-contract-v1.md).
 
-## Contract (đề xuất, API owner chốt trong `api-docs` trước khi code)
+## Điều kiện chấp nhận
 
-- `POST /invoices/{invoiceId}/mark-paid`, role `landlord`, không body. Thành công `200` kèm hóa đơn.
-- Thêm `paid` vào enum `InvoiceStatus`; thêm `paidAt` (nullable) vào schema hóa đơn.
-- Mã lỗi: hóa đơn không ở `issued` → `409` (tên mã do API owner đặt theo quy ước hiện có).
-- Filter danh sách hóa đơn hỗ trợ `status=paid`.
-
-## Phạm vi
-
-1. **api-docs:** path, schema, enum, mã lỗi, sequence diagram; bundle.
-2. **Tenancy:** `InvoiceStatus.PAID`, method domain `markPaid()`, command `invoice-mark-paid` (theo mẫu `invoice-cancel`), migration cột `paid_at`, `paid_by`; chặn `invoice-cancel` khi đã `paid`.
-3. **fe (landlord):** nút "Đã thu" ở chi tiết và danh sách hóa đơn (có hộp xác nhận), badge trạng thái mới, filter "Đã thu".
-4. **fe / mobile (tenant):** hiển thị badge "Đã thu".
-
-## Acceptance
-
-- [ ] Hóa đơn `issued` → đánh dấu → `paid`, có `paidAt`.
-- [ ] Đánh dấu hóa đơn `pending` / `void` → `409`.
-- [ ] Hủy hóa đơn `paid` → `409`.
-- [ ] Landlord khác → `403`/`404` theo contract; tenant gọi → `403`.
-- [ ] Gọi đánh dấu hai lần → lần hai trả cùng kết quả, không lỗi.
-- [ ] Tenant thấy "Đã thu" trên Web (và mobile nếu có màn hóa đơn).
+- [ ] Hóa đơn `issued` nhận khoản thu một phần hoặc toàn bộ; `pending`/`void` bị từ chối.
+- [ ] Gửi lại cùng khóa và payload không tạo thêm khoản thu; khác payload trả `409 IDEMPOTENCY_KEY_REUSED`.
+- [ ] `external_transfer` không có xác nhận ngoài SePay bị từ chối; UI cảnh báo rủi ro trùng với webhook.
+- [ ] Landlord khác và tenant không tạo/sửa khoản thu; tài khoản bị khóa chỉ đọc.
+- [ ] Tenant thấy trạng thái thu suy ra từ Payment; không có `paidAt`, `paidBy` trong Tenancy.
 
 ## Definition of Done
 
-- [ ] BE: unit test domain + command; `npm test`, `npm run build`, `npm run lint` pass; migration chạy và revert được.
-- [ ] fe: `npm run build`, `npm run lint`, `npm run i18n:check` pass; không viết file test.
-- [ ] api-docs merge trước hoặc cùng lúc với BE; mỗi repo một PR, ghi chung issue này.
-
-## Ngoài phạm vi
-
-- Thanh toán online, đối soát tự động, quá hạn/nhắc hạn, thu theo từng người.
-- Thông báo cho tenant khi hóa đơn được đánh dấu đã thu (có thể thêm sau theo quy ước P12-D95).
+- [ ] API owner và FE Lead xác nhận contract P14-02.
+- [ ] Task P14-07 tương ứng triển khai và nghiệm thu; trạng thái issue này được cập nhật cùng task đó.

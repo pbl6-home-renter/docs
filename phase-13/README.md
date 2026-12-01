@@ -14,7 +14,7 @@ Nguồn: tài liệu "Nghiệp vụ khóa tài khoản" (Thu Phương, 25/11/202
 | QR thanh toán | Hiện | Ẩn, không thêm hướng dẫn (D103) |
 | Thanh toán khi bị khóa | P12-D100 cho phép | Không có (D102) |
 | Chat | Không biết ai bị khóa | Nhãn "Tài khoản đã bị khóa" (D103) |
-| Hóa đơn | Không ghi nhận đã thu | Có trạng thái `paid` (D104) |
+| Hóa đơn | Không ghi nhận đã thu | P13-D104 đã được P14-D110 thay thế: Payment ghi khoản thu và suy ra trạng thái thu |
 | Ghép bạn | Không xử lý | Ẩn hồ sơ, chặn thao tác, giữ lời mời (D106) |
 | Sau mở khóa | Chọn khôi phục/chấm dứt từng hợp đồng | Banner nhắc kiểm tra |
 | Người bị khóa | Trang `/forbidden` chung, liên hệ admin ngoài app | Thấy lý do khóa, gửi khiếu nại; admin chấp nhận/từ chối (D109) |
@@ -29,7 +29,7 @@ flowchart LR
   P01[P13-01 BE gỡ saga] --> P02[P13-02 FE gỡ UI suspend]
   P01 --> P04[P13-04 Cờ landlord bị khóa]
   P04 --> P05[P13-05 Ẩn QR]
-  P07[P13-07 Hóa đơn Đã thu] --> P10[P13-10 Banner sau mở khóa]
+  P07[P13-07 Thu ngoài SePay theo Phase 14] --> P10[P13-10 Banner sau mở khóa]
   P03[P13-03 Gỡ thanh toán khi khóa]
   P06[P13-06 Nhãn khóa trong chat]
   P08[P13-08 Ghép bạn]
