@@ -28,6 +28,7 @@ Review code Web hiện có; tách QR, summary, history thành component/hook nh�
 
 - [ ] Hai vai trò thấy cùng số dư cho một invoice; mã giữ nguyên khi mở lại.
 - [ ] Web không hiển thị QR khi chưa đủ điều kiện và không yêu cầu tenant xác nhận tay.
+- [ ] Hiển thị theo `invoiceStatus` của Tenancy, không chỉ theo `collectionStatus` (P14-D113): `pending`/`void` ẩn khối thu tiền, `void` hiện "Đã hủy"; summary vẫn có số liệu cho mọi trạng thái.
 - [ ] FE build/lint/i18n:check đạt; kiểm trên màn 360px.
 
 ## Kiểm chứng

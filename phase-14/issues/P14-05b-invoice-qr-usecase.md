@@ -37,6 +37,7 @@ Tách use case cấp mã, repository lưu cặp reference–connection, adapter 
 - [ ] Mở QR hai lần giữ mã; sau trả thiếu 1/3 triệu, QR mới là 2 triệu.
 - [ ] Đổi account thì QR mới dùng account mới, lịch sử account cũ vẫn còn.
 - [ ] Invoice void, đã đủ tiền, thiếu account hoặc actor locked không được cấp QR.
+- [ ] Không cấp QR khi `remaining = 0`, kể cả hóa đơn 0đ đã lỡ phát hành (P14-D113): VietQR số tiền 0 cho người chuyển tự nhập số tiền.
 
 ## Kiểm chứng
 
