@@ -20,9 +20,9 @@ Bảng này là nguồn trạng thái chính thức; cập nhật cùng lúc v�
 
 | ID | Issue | Repo | Owner đề xuất | Review | Ước lượng | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| P13-12 | [BE: Sửa tính tiền điện/nước khoán theo đầu người](P13-12-invoice-per-head-utility-fix.md) | `Tenancy-Service` | `leminhkhai345` | `baoduong17` | 1 point | — | 🟡 Open · ưu tiên cao |
+| P13-12 | [BE: Sửa tính tiền điện/nước khoán theo đầu người](P13-12-invoice-per-head-utility-fix.md) | `Tenancy-Service` | `leminhkhai345` | `baoduong17` | 1 point | — | ✅ Done — Tenancy #79 (29/11) |
 | P13-13 | [BE: Cho phép mã ngân hàng ngắn](P13-13-bank-code-length.md) | `Identity-Service`, `api-docs`, `fe` | `huynhtiennhat0403` | `baoduong17` | 0.5 point | — | 🟡 Open |
-| P13-14 | [Hóa đơn hiển thị minh bạch](P13-14-invoice-detail-transparency.md) | `Tenancy-Service`, `api-docs`, `fe` | `baoduong17` + `ThaiBao11125` | `leminhkhai345`, PM/leader | 3 points | P13-12 | 🟡 Open |
+| P13-14 | [Hóa đơn hiển thị minh bạch](P13-14-invoice-detail-transparency.md) | `Tenancy-Service`, `api-docs`, `fe` | `baoduong17` + `ThaiBao11125` | `leminhkhai345`, PM/leader | 3,5 points | P13-12 ✅ | 🔵 In progress — BE |
 
 ### Báo cáo vi phạm và khiếu nại (P13-11, duyệt ở D109 ngày 27/11/2026)
 
