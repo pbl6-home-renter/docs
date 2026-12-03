@@ -1,11 +1,11 @@
 # P14-03g — Tính số dư và API đọc thu tiền hóa đơn
 
 **Epic:** P14-03
-**Trạng thái:** ⚪ Blocked — chờ task phụ thuộc
+**Trạng thái:** 🔵 In progress — phụ thuộc đã xong; áp dụng P14-D113 (0đ là `paid`, tính như nhau mọi trạng thái)
 **Người phụ trách:** `baoduong17` (Bảo Dương)
 **Người review:** BE Lead, API owner, FE Lead
 **Phụ thuộc:** P14-03d, P14-03e, P14-03f, P14-05a
-**Bị chặn bởi:** P14-03d, P14-03e, P14-03f, P14-05a chưa hoàn thành
+**Bị chặn bởi:** —
 **Repo:** Payment-Service, api-docs
 **Quyết định:** P14-D111
 

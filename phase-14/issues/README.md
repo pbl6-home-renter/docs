@@ -26,7 +26,7 @@ Mỗi task có bối cảnh, mục tiêu, cách triển khai, điều kiện ch�
 | [P14-03d](P14-03d-money-receipt-model.md) | Receipt nguồn: model, persistence, migration | Payment | `baoduong17` | P14-03b, P14-02, P14-01 | 🔵 In progress |
 | [P14-03e](P14-03e-ledger-entry-model.md) | Ledger/adjustment: model, persistence, migration | Payment | `baoduong17` | P14-03c, P14-03d | 🔵 In progress |
 | [P14-03f](P14-03f-refund-model.md) | Refund: model, persistence, migration | Payment | `baoduong17` | P14-03e | 🔵 In progress |
-| [P14-03g](P14-03g-invoice-collection-query.md) | API đọc summary/history và calculator | Payment | `baoduong17` | P14-03d, P14-03e, P14-03f, P14-05a | ⚪ Blocked |
+| [P14-03g](P14-03g-invoice-collection-query.md) | API đọc summary/history và calculator | Payment | `baoduong17` | P14-03d, P14-03e, P14-03f, P14-05a | 🔵 In progress |
 | [P14-04a](P14-04a-sepay-account-client.md) | Adapter danh sách account sandbox | Payment | `leminhkhai345` | P14-01, P14-02 | 🟡 Open — đã hết phụ thuộc |
 | [P14-04b](P14-04b-receiving-account-api.md) | API xác minh và đổi account | Payment | `leminhkhai345` | P14-03b, P14-04a | ⚪ Blocked |
 | [P14-04c](P14-04c-receiving-account-web.md) | Review form account Web đã có | Web | `ThaiBao11125` | P14-04b | ⚪ Blocked |
@@ -58,5 +58,6 @@ Mỗi task có bối cảnh, mục tiêu, cách triển khai, điều kiện ch�
 | [P14-08e](P14-08e-refund-notification-event.md) | Event/outbox hoàn tiền thừa | Payment | `leminhkhai345` | P14-07c, P14-08b | ⚪ Blocked |
 | [P14-08f](P14-08f-adjustment-notification-event.md) | Event/outbox điều chỉnh thu tay | Payment | `leminhkhai345` | P14-07b, P14-08b | ⚪ Blocked |
 | [P14-10](P14-10-tenancy-remove-mark-paid.md) | Gỡ mark-paid/`paid` khỏi Tenancy và OpenAPI | Tenancy, API docs | `leminhkhai345` | — | 🟡 Open |
+| [P14-11](P14-11-tenancy-block-zero-invoice.md) | Chặn phát hành hóa đơn 0đ (P14-D113) | Tenancy, API docs | Chưa giao | — | 🟡 Open |
 
 **Mốc kiểm tra:** Sau P14-01 có hai tài khoản thử, QR mô phỏng và webhook HMAC. Sau P14-06 gửi lặp không ghi trùng. P14-09 xác nhận hai chủ trọ không ghi chéo và các ca thiếu/đủ/dư/void đúng P14-D111.

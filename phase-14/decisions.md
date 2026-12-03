@@ -55,3 +55,11 @@
 - Xóa schema lưu tài khoản nhận của Identity bằng migration mới, không sửa migration lịch sử và không chuyển dữ liệu cũ sang Payment. Migration down chỉ khôi phục cấu trúc nếu cần rollback, không khôi phục dữ liệu tài khoản đã xóa; việc triển khai phải ghi rõ tác động dữ liệu này.
 - OpenAPI và Web xóa hoàn toàn các trường, type, form và màn hiển thị account của Identity. Form tài khoản nhận của Payment tiếp tục dùng API Payment. Trường `refundPayoutAccount` trong nghiệp vụ quyết toán cọc là dữ liệu của luồng khác, không thuộc phạm vi xóa này.
 - Mã Tenancy đã thử trước đó được undo. P14-05a/P14-05e/P14-05g là các task triển khai mới theo P14-02, không coi code chưa commit là đầu vào đã hoàn thành.
+
+## D113 — Không phát hành hóa đơn 0đ; summary tính như nhau cho mọi trạng thái
+
+**Ngày:** 03/12/2026 (UTC). **Trạng thái:** PM chốt trong phiên lập kế hoạch P14-03g.
+
+- Tenancy vẫn **sinh** được hóa đơn `pending` có tổng 0đ để chủ trọ thấy và sửa cấu hình, nhưng **chặn phát hành** khi `totalAmount = 0`. Hóa đơn không có dòng giảm giá, nên 0đ chỉ xảy ra khi tiền phòng 0 và không phát sinh dịch vụ, tức là cấu hình sai. Lý do chính: VietQR số tiền 0 thường cho người chuyển tự nhập số tiền, nên hóa đơn 0đ không được tới bước cấp QR. Triển khai ở [P14-11](issues/P14-11-tenancy-block-zero-invoice.md).
+- Payment vẫn tính an toàn cho hóa đơn 0đ đã lỡ phát hành: xét `collected >= total` trước, nên 0đ được coi là `paid`. P14-05b không cấp QR khi `remaining = 0`.
+- Summary/history của Payment tính **như nhau cho mọi trạng thái Tenancy** (`pending`, `issued`, `void`, `paid` cũ), không trả lỗi theo trạng thái. Số liệu luôn đúng với sổ Payment. Web dựa vào `invoiceStatus` để hiển thị: `pending` và `void` ẩn khối thu tiền, `void` hiện "Đã hủy". `paid` cũ (mark-paid P13) không có bút toán nên Payment báo `unpaid`; trạng thái này biến mất sau P14-10.
