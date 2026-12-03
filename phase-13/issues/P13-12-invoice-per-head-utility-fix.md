@@ -1,6 +1,6 @@
 # P13-12 — BE: Sửa tính tiền điện/nước khoán theo đầu người
 
-**Trạng thái:** 🟡 Open · **Ưu tiên cao (bug tính tiền)**
+**Trạng thái:** ✅ Done — Tenancy PR #79 (`3108bf4`, merge 29/11/2026)
 **Người phụ trách (đề xuất):** `leminhkhai345`
 **Người review:** `baoduong17`
 **Ước lượng:** 1 point
