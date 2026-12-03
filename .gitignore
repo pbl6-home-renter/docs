@@ -1,0 +1,4 @@
+# Local secrets (SePay PoC config, env files)
+*.local.mjs
+.env
+.env.*
