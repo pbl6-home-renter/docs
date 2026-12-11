@@ -54,7 +54,7 @@ Mỗi task có bối cảnh, mục tiêu, cách triển khai, điều kiện ch�
 | [P14-08a](P14-08a-sepay-reconciliation.md) | Job đối soát API v2 | Payment | `leminhkhai345` | P14-01, P14-06b, P14-06c | ⚪ Blocked |
 | [P14-08b](P14-08b-payment-notifications.md) | Event/outbox khoản thu đã phân bổ | Payment | `leminhkhai345` | P14-06c, P14-07a | ⚪ Blocked |
 | [P14-08c](P14-08c-payment-observability.md) | Log/metric/runbook vận hành | Payment | `leminhkhai345` | P14-06b, P14-08a | ⚪ Blocked |
-| [P14-08d](P14-08d-community-payment-notification.md) | Kiểm nhận event bên Community | Community | `huynhtiennhat0403` | P14-08b, P14-08e, P14-08f | ⚪ Blocked |
+| [P14-08d](P14-08d-community-payment-notification.md) | Kiểm nhận event bên Community | Community | `huynhtiennhat0403` | P14-08b, P14-08e, P14-08f | 🔵 In progress — consumer verified; awaiting review and RabbitMQ smoke |
 | [P14-08e](P14-08e-refund-notification-event.md) | Event/outbox hoàn tiền thừa | Payment | `leminhkhai345` | P14-07c, P14-08b | ⚪ Blocked |
 | [P14-08f](P14-08f-adjustment-notification-event.md) | Event/outbox điều chỉnh thu tay | Payment | `leminhkhai345` | P14-07b, P14-08b | ⚪ Blocked |
 | [P14-10](P14-10-tenancy-remove-mark-paid.md) | Gỡ mark-paid/`paid` khỏi Tenancy và OpenAPI | Tenancy, API docs | `leminhkhai345` | — | 🟡 Open |

@@ -1,12 +1,12 @@
 # P14-08d — Kiểm tra Community nhận event thanh toán
 
 **Epic:** P14-08  
-**Trạng thái:** ⚪ Blocked — chờ task phụ thuộc
+**Trạng thái:** 🔵 In progress — consumer verification complete; awaiting review and RabbitMQ smoke
 **Người phụ trách:** `huynhtiennhat0403` (Huỳnh Tiến Nhật)
 **Người review:** BE Lead / FE Lead theo repo  
 **Ước lượng:** Chưa ước lượng  
 **Phụ thuộc:** P14-08b, P14-08e, P14-08f  
-**Bị chặn bởi:** P14-08b, P14-08e, P14-08f chưa hoàn thành
+**Bị chặn bởi:** No remaining producer dependency; live RabbitMQ smoke is pending connectivity.
 **Repo:** community-service  
 **Quyết định:** P14-D110, P14-D111
 
@@ -44,3 +44,11 @@ Integration test subscriber với event Payment và broker replay.
 
 PR chỉ chứa phạm vi task này; ghi link test/biên bản, cập nhật OpenAPI nếu đổi contract và đánh dấu trạng thái sau review.
 
+
+## Implementation evidence — 2026-12-11
+
+- P14-08b, P14-08e and P14-08f merged in Payment-Service PRs #20, #22 and #23. PR #24 (revert) closed without merging.
+- Community PR: [#48](https://github.com/pbl6-home-renter/community-service/pull/48), commit `d3865ef`. Branch: `feature/p14-08d-community-payment-notifications`. Verification report: `community-service/docs/p14-08d-verification.md`; synthetic producer fixtures: `community-service/test/fixtures/payment-notifications/events.json`.
+- The existing generic subscriber supports all three payment keys, including signed `data.delta` for adjustments. No new subscriber, migration or HTTP response contract is needed.
+- 27 PostgreSQL integration checks passed, covering four producer fixtures, concurrency/redelivery, rollback and retry, landlord-only recipients, delayed events, notification history and Socket/FCM payload construction. Delivery adapters are test doubles; live Socket/FCM delivery is not claimed.
+- RabbitMQ TCP connection timed out on 2026-12-11. AMQP delivery, broker redelivery/retry and real end-to-end transport remain unverified. The user explicitly accepted recording this limitation while proceeding. Do not mark Done before review and the remaining transport verification.
