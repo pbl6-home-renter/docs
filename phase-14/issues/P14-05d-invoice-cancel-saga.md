@@ -1,12 +1,12 @@
 # P14-05d — Hoàn thiện ranh giới hủy hóa đơn với Payment
 
 **Epic:** P14-05  
-**Trạng thái:** ⚪ Blocked — chờ task phụ thuộc
+**Trạng thái:** 🔵 In progress — chờ review: [payment-service#18](https://github.com/pbl6-home-renter/payment-service/pull/18), [api-doc#102](https://github.com/pbl6-home-renter/api-doc/pull/102)
 **Người phụ trách:** `baoduong17` (Bảo Dương)
 **Người review:** BE Lead / FE Lead theo repo  
 **Ước lượng:** Chưa ước lượng  
 **Phụ thuộc:** P14-03e, P14-06c  
-**Bị chặn bởi:** P14-03e, P14-06c chưa hoàn thành
+**Bị chặn bởi:** — (P14-03e, P14-06c đã merge vào `main` của Payment-Service)
 **Repo:** Payment-Service  
 **Quyết định:** P14-D110, P14-D111
 
@@ -31,6 +31,17 @@ Viết use case giữ quyền trên payment reference, giữ webhook đến tron
 3. Completion với succeeded=true đóng quyền thu của invoice và chuyển receipt đang chờ sang needs_review; succeeded=false chỉ mở khóa sau khi xác nhận invoice vẫn issued và xử lý lại receipt khớp. Completion lặp cùng kết quả không tạo hiệu ứng mới; kết quả khác bị từ chối.
 4. Nếu Tenancy timeout sau reserve hoặc completion, giữ trạng thái pending và cho worker đối chiếu trạng thái/requestId từ Tenancy trước khi quyết định hoàn tất hay mở khóa. Không dùng thời gian giao dịch ngân hàng để quyết định race.
 5. Kiểm reserve cạnh tranh với allocation, webhook đến giữa reserve/completion, completion mất response, hai cancellationId và invoice đã có/đã điều chỉnh về 0.
+
+### Ghi chú triển khai (07/12/2026)
+
+- Reserve và completion idempotent theo `(invoiceId, cancellationId)` trên chính hàng `invoice_collection_locks`, không thêm bảng idempotency.
+  - Cancellation đã release (`succeeded=false`) không reserve lại được (`IDEMPOTENCY_KEY_REUSED`); Tenancy phải dùng `cancellationId` mới.
+  - `landlordId` khác chủ lock thì trả `404 INVOICE_NOT_FOUND`.
+- Completion: `CANCELLATION_NOT_RESERVED` khi `cancellationId` không giữ invoice; `VOID_OUTCOME_CONFLICT` khi đã chốt kết quả ngược lại hoặc Tenancy báo invoice không còn `issued` lúc nhận `succeeded=false`.
+- Worker phục hồi chạy mỗi 60 giây, xét reservation `void_pending` quá 10 phút và **chỉ đọc trạng thái invoice** từ Tenancy (PM chốt 07/12/2026):
+  - Invoice `void` thì worker tự gửi completion `succeeded=true`.
+  - Invoice còn `issued` thì worker chỉ log cảnh báo, không mở khóa, vì Tenancy có thể vẫn đang retry.
+  - Việc mở khóa thuộc Tenancy: P14-05e/05g phải gửi `succeeded=false`.
 
 ## Điều kiện chấp nhận
 

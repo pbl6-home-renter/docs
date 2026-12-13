@@ -28,6 +28,8 @@ Web truy vấn được kết quả cuối của requestId; reservation ở Paym
 4. Khi hai service thống nhất, chốt operation succeeded/failed và cho GET trả kết quả cuối. Không suy ra kết quả từ timeout đơn thuần; log correlation ID để tra sự cố.
 5. Kiểm mất response trước/sau commit, Payment tạm ngừng rồi chạy lại, worker chạy lặp/đồng thời, actor không có quyền và Web poll nhiều lần.
 
+> **Lưu ý từ P14-05d:** Payment chỉ tự hoàn tất reservation khi invoice đã `void`, không bao giờ tự mở khóa invoice còn `issued`. Worker Tenancy **bắt buộc** gửi `void-completion` với `succeeded=false` khi operation `failed`; nếu không, invoice bị giữ `void_pending` và không phân bổ được tiền mới. Cancellation đã release không reserve lại được; yêu cầu hủy mới phải dùng `cancellationId` mới.
+
 ## Điều kiện chấp nhận
 
 - [ ] GET trả trạng thái thật theo requestId, không báo succeeded khi Payment/Tenancy còn mơ hồ.

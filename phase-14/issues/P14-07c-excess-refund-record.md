@@ -1,12 +1,12 @@
 # P14-07c — Khai báo đã hoàn tiền thừa ngoài Rentify
 
 **Epic:** P14-07  
-**Trạng thái:** ⚪ Blocked — chờ task phụ thuộc
+**Trạng thái:** 🔵 In progress — code xong trên nhánh, chờ chạy integration test PostgreSQL và review
 **Người phụ trách:** `baoduong17` (Bảo Dương)
 **Người review:** BE Lead / FE Lead theo repo  
 **Ước lượng:** Chưa ước lượng  
 **Phụ thuộc:** P14-03f, P14-03g, P14-07a  
-**Bị chặn bởi:** P14-03f, P14-03g, P14-07a chưa hoàn thành
+**Bị chặn bởi:** Không — P14-03f, P14-03g, P14-07a, P14-07b đã có trên `payment-service/main`
 **Repo:** Payment-Service, api-docs  
 **Quyết định:** P14-D110, P14-D111
 
@@ -42,6 +42,16 @@ Tách refund command và repository; khóa invoice reference/summary để trán
 
 Integration test refund 100 nghìn, over-refund và concurrent requests.
 
+
+## Kết quả triển khai
+
+PR: [payment-service#15](https://github.com/pbl6-home-renter/payment-service/pull/15), [api-doc#100](https://github.com/pbl6-home-renter/api-doc/pull/100).
+
+- Payment-Service, nhánh `feature/p14-07c-excess-refund`: `ExcessRefundRecordCommandHandler` + `InvoiceRefundController` (`POST /payments/invoices/{invoiceId}/refunds`), lỗi `REFUND_EXCEEDS_EXCESS`. Khóa `invoice_collection_locks` trước khi tính excess; replay idempotency kiểm trước mọi điều kiện nghiệp vụ. Không ghi outbox (P14-08e).
+- api-docs, nhánh `docs/p14-07c-excess-refund`: `reason` maxLength 500, thêm `INVOICE_NOT_ISSUED` vào 409, chuyển `released`, đã bundle.
+- Gom validation DTO payment (áp dụng cả DTO 07a/07b): định dạng số tiền lấy từ `VndAmount.PATTERN`/`SignedVndAmount.PATTERN` + `parse()` ở domain; `occurredAt` dùng `@IsOffsetDateTime()` (ghép `IsRFC3339` + `IsISO8601` strict có sẵn của class-validator, bỏ regex tự viết); giới hạn 500 ký tự ở `PaymentTextLimitConstant`. Thay đổi hành vi duy nhất: 07a không còn nhận `t`/`z` chữ thường trong `occurredAt`.
+- Unit test: `excess-refund-record.command-handler.spec.ts` (11 ca) và `is-offset-date-time.decorator.spec.ts` (10 ca); toàn bộ 148 test pass.
+- Integration test: `test/integration/excess-refund-record.spec.ts` (100k, 101k, hai refund đồng thời, retry, landlord khác, validation). **Chưa chạy** — cần DB `p14_excess_refunds_test` qua `P14_EXCESS_REFUND_TEST_DATABASE_URL`.
 
 ## Bàn giao
 

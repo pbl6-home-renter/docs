@@ -1,12 +1,12 @@
 # P14-06c — Tự phân bổ giao dịch khớp mã và tài khoản
 
 **Epic:** P14-06  
-**Trạng thái:** ⚪ Blocked — chờ task phụ thuộc
+**Trạng thái:** 🔵 In progress
 **Người phụ trách:** `baoduong17` (Bảo Dương)
 **Người review:** BE Lead / FE Lead theo repo  
 **Ước lượng:** Chưa ước lượng  
 **Phụ thuộc:** P14-03e, P14-03g, P14-05b, P14-06b  
-**Bị chặn bởi:** P14-03e, P14-03g, P14-05b, P14-06b chưa hoàn thành
+**Bị chặn bởi:** — (các phụ thuộc đã merge vào `main` của Payment-Service)
 **Repo:** Payment-Service  
 **Quyết định:** P14-D110, P14-D111
 

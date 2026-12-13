@@ -19,6 +19,8 @@ PM owns this folder. Docs are grouped by phase (mirrors `PROJECT_PLAN.md`). Crea
 | 12 | `phase-12/` | Thông báo nghiệp vụ end-to-end; nghiên cứu kiểm thử hiệu năng xuyên hệ thống (P12-09) | [README](phase-12/README.md), [`issues/`](phase-12/issues/README.md), [`decisions.md`](phase-12/decisions.md) |
 | 13 | `phase-13/` | Chuẩn hóa nghiệp vụ khóa tài khoản: gỡ saga tạm ngưng hợp đồng, ẩn tòa/QR của landlord bị khóa, nhãn khóa trong chat, hóa đơn "Đã thu" | [README](phase-13/README.md), [`issues/`](phase-13/issues/README.md), [`decisions.md`](phase-13/decisions.md) |
 | 14 | `phase-14/` | Thanh toán hóa đơn qua SePay Test Mode: QR, webhook, sổ khoản thu và đối soát | [README](phase-14/README.md), [`issues/`](phase-14/issues/README.md), [`decisions.md`](phase-14/decisions.md) |
+| 15 | `phase-15/` | Hoàn thiện trước bảo vệ: thống kê doanh thu/công nợ, AI Auto-Description, mobile lên `main`, tìm phòng theo bản đồ, manual E2E test toàn hệ thống | [README](phase-15/README.md), [`issues/`](phase-15/issues/README.md), [`decisions.md`](phase-15/decisions.md), [`testing/`](phase-15/testing/E2E_OUTLINE.md) |
+| 16 | `phase-16/` | Sửa bug phát hiện sau E2E và review staging | [README](phase-16/README.md), [`issues/`](phase-16/issues/README.md) |
 
 **Source of truth (SoT):** `requirement.md` (scope) and `PROJECT_PLAN.md` (schedule), both at the `pm/` root. Never change scope without PM approval; record changes in Notion decision log.
 

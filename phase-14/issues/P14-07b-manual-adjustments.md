@@ -1,12 +1,12 @@
 # P14-07b — Điều chỉnh có dấu cho khoản thu tay
 
 **Epic:** P14-07  
-**Trạng thái:** ⚪ Blocked — chờ task phụ thuộc
+**Trạng thái:** 🔵 In progress — code xếp chồng trên nhánh P14-07a (chưa merge); chờ review
 **Người phụ trách:** `baoduong17` (Bảo Dương)
 **Người review:** BE Lead / FE Lead theo repo  
 **Ước lượng:** Chưa ước lượng  
 **Phụ thuộc:** P14-07a  
-**Bị chặn bởi:** P14-07a chưa hoàn thành
+**Bị chặn bởi:** P14-07a cần merge trước (nhánh `feature/p14-07b-manual-adjustments` tách từ `feature/p14-07a-manual-receipts`)
 **Repo:** Payment-Service, api-docs  
 **Quyết định:** P14-D110, P14-D111
 
@@ -41,6 +41,10 @@ Tách command và validation; khóa receipt khi cộng số hiệu lực; kiểm
 ## Kiểm chứng
 
 Test số âm, concurrent adjustment, idempotency và lịch sử.
+
+- Unit: `test/unit/invoice-collection/application/manual-adjustment-record.command-handler.spec.ts` (`npm test -- test/unit`).
+- Integration PostgreSQL: block `P14-07b manual adjustments` trong `test/integration/manual-receipt-record.spec.ts` (race hai điều chỉnh, replay key, receipt SePay, refund đã có, lịch sử). Chạy: `P14_MANUAL_RECEIPT_TEST_DATABASE_URL=postgres://.../p14_manual_receipts_test npm test -- --runInBand --roots test/integration`.
+- Contract: thêm lỗi 409 `ADJUSTMENT_CONFLICTS_REFUND` (giảm làm phần đã hoàn vượt tiền thừa còn lại), `reason` tối đa 500 ký tự; mã `ADJUSTMENT_EXCEEDS_RECEIPT` đổi sang 409, `RECEIPT_NOT_MANUAL` theo contract.
 
 
 ## Bàn giao

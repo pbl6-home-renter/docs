@@ -170,7 +170,18 @@ See `issues/README.md` for the issue list and coverage map.
 
 ### Phase 10 amendment — mobile backend fixes (2026-11-18)
 
-The user approved implementing the audited mobile backend fixes and the P10-24 favorite backend/API slice (P10-D90). Work covers P10-31, address/contact P10-33–35, photo contract P10-36, favorite P10-24 and mobile/backend acceptance P10-37. The user subsequently removed P10-32 and its maintenance/bootstrap scripts and Identity snapshot API (P10-D91); the existing RabbitMQ consumer is preserved. This amends the earlier favorite deferral only for this slice; no new deadline or owner allocation is committed. Local code/test completion is tracked separately from merge, deployment, migration and Android acceptance. See [plan](tasks/plan.md), [tracker](phase-10/issues/README.md) and [evidence](phase-10/discovery/mobile-backend-implementation.md).
+The user approved implementing the audited mobile backend fixes and the P10-24 favorite backend/API slice (P10-D90). Work covers P10-31, address/contact P10-33–35, photo contract P10-36, favorite P10-24 and mobile/backend acceptance P10-37. The user subsequently removed P10-32 and its maintenance/bootstrap scripts and Identity snapshot API (P10-D91); the existing RabbitMQ consumer is preserved. This amends the earlier favorite deferral only for this slice; no new deadline or owner allocation is committed. Local code/test completion is tracked separately from merge, deployment, migration and Android acceptance. See [tracker](phase-10/issues/README.md) and [evidence](phase-10/discovery/mobile-backend-implementation.md).
+
+### Phase 15 — Hoàn thiện trước bảo vệ (đề xuất 04/12/2026)
+
+Bổ sung các feature có trong `requirement.md` mà code chưa có, và nghiệm thu toàn hệ thống bằng manual E2E test. Payment (Phase 14) và thông báo (Phase 12) được coi là đã làm. Phạm vi chờ PM chốt tại [P15-D114/D115](phase-15/decisions.md).
+
+- **Feature:** thống kê doanh thu/công nợ (P15-01/02), AI Auto-Description (P15-03/04, theo D115), mobile `develop → main` + APK staging (P15-05), tìm phòng theo bản đồ (P15-06/07).
+- **Cắt:** AI Matchmaking, thanh toán mobile, khiếu nại/báo cáo trên mobile, "chi phí" trong thống kê, test hiệu năng.
+- **Nghiệm thu:** bộ manual E2E v2 (P15-08). Tiêu chí: 100% case P1 đã chạy, không còn bug Critical đang mở.
+- **Lịch:** PM điền mốc nộp/bảo vệ: `__/__/2026`.
+
+Xem [README](phase-15/README.md) và [tracker](phase-15/issues/README.md).
 
 ## 6. Risks
 

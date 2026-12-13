@@ -37,23 +37,23 @@ Mỗi task có bối cảnh, mục tiêu, cách triển khai, điều kiện ch�
 | [P14-05a](P14-05a-tenancy-invoice-context.md) | Triển khai API nội bộ ngữ cảnh invoice | Tenancy | `leminhkhai345` | P14-02 | ✅ Done — Tenancy #81, api-docs #90 |
 | [P14-05b](P14-05b-invoice-qr-usecase.md) | Mã và QR theo invoice | Payment | `leminhkhai345` | P14-03c, P14-03g, P14-04b, P14-05a | ⚪ Blocked |
 | [P14-05c](P14-05c-invoice-payment-web.md) | Review QR/summary Web đã có | Web | `ThaiBao11125` | P14-03g, P14-05b | ⚪ Blocked |
-| [P14-05d](P14-05d-invoice-cancel-saga.md) | Giữ quyền hủy bên Payment | Payment | `baoduong17` | P14-03e, P14-06c | ⚪ Blocked |
+| [P14-05d](P14-05d-invoice-cancel-saga.md) | Giữ quyền hủy bên Payment | Payment | `baoduong17` | P14-03e, P14-06c | 🔵 In progress |
 | [P14-05e](P14-05e-tenancy-cancel-coordination.md) | Triển khai phối hợp hủy bên Tenancy | Tenancy | `leminhkhai345` | P14-05a, P14-05d | ⚪ Blocked |
 | [P14-05f](P14-05f-cancel-pending-web.md) | Web hiển thị hủy đang xử lý | Web | `ThaiBao11125` | P14-05g | ⚪ Blocked |
 | [P14-05g](P14-05g-tenancy-cancel-status-recovery.md) | API trạng thái và worker phục hồi hủy | Tenancy | `leminhkhai345` | P14-05d, P14-05e | ⚪ Blocked |
 | [P14-06a](P14-06a-sepay-webhook-auth.md) | Transport webhook và HMAC | Payment | `leminhkhai345` | P14-01, P14-02 | 🟡 Open — đã hết phụ thuộc |
 | [P14-06b](P14-06b-webhook-receipt-inbox.md) | Lưu receipt nguồn chống trùng | Payment | `leminhkhai345` | P14-03d, P14-06a | ⚪ Blocked |
-| [P14-06c](P14-06c-automatic-allocation.md) | Khớp mã + account, tự phân bổ | Payment | `baoduong17` | P14-03e, P14-03g, P14-05b, P14-06b | ⚪ Blocked |
+| [P14-06c](P14-06c-automatic-allocation.md) | Khớp mã + account, tự phân bổ | Payment | `baoduong17` | P14-03e, P14-03g, P14-05b, P14-06b | 🔵 In progress |
 | [P14-07a](P14-07a-manual-receipts.md) | API thu ngoài SePay | Payment | `leminhkhai345` | P14-03d, P14-03e, P14-03g, P14-05a | ⚪ Blocked |
-| [P14-07b](P14-07b-manual-adjustments.md) | Điều chỉnh khoản thu tay | Payment | `baoduong17` | P14-07a | ⚪ Blocked |
-| [P14-07c](P14-07c-excess-refund-record.md) | Ghi nhận hoàn tiền thừa | Payment | `baoduong17` | P14-03f, P14-03g, P14-07a | ⚪ Blocked |
+| [P14-07b](P14-07b-manual-adjustments.md) | Điều chỉnh khoản thu tay | Payment | `baoduong17` | P14-07a | 🔵 In progress |
+| [P14-07c](P14-07c-excess-refund-record.md) | Ghi nhận hoàn tiền thừa | Payment | `baoduong17` | P14-03f, P14-03g, P14-07a | 🔵 In progress |
 | [P14-07d](P14-07d-review-unmatched-receipts.md) | API tra soát/gắn receipt | Payment | `leminhkhai345` | P14-06b, P14-03e, P14-03g, P14-05a | ⚪ Blocked |
 | [P14-07e](P14-07e-manual-review-web.md) | Form thu ngoài SePay trên Web | Web | `ThaiBao11125` | P14-07a | ⚪ Blocked |
 | [P14-07f](P14-07f-unmatched-review-web.md) | Hàng chờ tra soát trên Web | Web | `ThaiBao11125` | P14-07d | ⚪ Blocked |
 | [P14-07g](P14-07g-adjust-refund-web.md) | Form điều chỉnh/hoàn trên Web | Web | `ThaiBao11125` | P14-07b, P14-07c | ⚪ Blocked |
 | [P14-08a](P14-08a-sepay-reconciliation.md) | Job đối soát API v2 | Payment | `leminhkhai345` | P14-01, P14-06b, P14-06c | ⚪ Blocked |
 | [P14-08b](P14-08b-payment-notifications.md) | Event/outbox khoản thu đã phân bổ | Payment | `leminhkhai345` | P14-06c, P14-07a | ⚪ Blocked |
-| [P14-08c](P14-08c-payment-observability.md) | Log/metric/runbook vận hành | Payment | `leminhkhai345` | P14-06b, P14-08a | ⚪ Blocked |
+| [P14-08c](P14-08c-payment-observability.md) | Log/metric/runbook vận hành | Payment | `leminhkhai345` | P14-06b, P14-08a | 🔵 In progress |
 | [P14-08d](P14-08d-community-payment-notification.md) | Kiểm nhận event bên Community | Community | `huynhtiennhat0403` | P14-08b, P14-08e, P14-08f | ⚪ Blocked |
 | [P14-08e](P14-08e-refund-notification-event.md) | Event/outbox hoàn tiền thừa | Payment | `leminhkhai345` | P14-07c, P14-08b | ⚪ Blocked |
 | [P14-08f](P14-08f-adjustment-notification-event.md) | Event/outbox điều chỉnh thu tay | Payment | `leminhkhai345` | P14-07b, P14-08b | ⚪ Blocked |
